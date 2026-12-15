@@ -45,7 +45,7 @@ Script: `week1_full_pipeline.py` (about 4 minutes in Google Colab, 231 s).
 `sales_inventory` columns: date, sku_id, location_id, units_sold, closing_stock, stockout_hours, stockout_flag, estimated_demand, estimated_lost_units, discount, activity_flag, holiday_flag, precpt, avg_temperature, avg_humidity, avg_wind_level.
 `purchase_orders` columns: po_id, sku_id, location_id, supplier_id, order_date, receive_date, qty_ordered, qty_received, lead_time_days.
 
-The full tables are too large for GitHub (100 MB file limit), so they are stored on Google Drive / zip. This repo keeps the script and documentation.
+All output files are in `week01/data/` (parquet and csv.gz for the two big tables, each under 50 MB).
 
 ## 6. Verification results (full run)
 | check                                        | result                  |
@@ -77,3 +77,54 @@ The full tables are too large for GitHub (100 MB file limit), so they are stored
 - `stockout_flag` = any stockout hour in the day, so the stockout day share (60%) looks high; the hour-based figure (about 6 of 24 hours) is more meaningful.
 - `estimated_demand` is a simple approximation, not exact lost demand.
 - Stock, suppliers, purchase orders and lead times are simulated, so inventory and supplier-risk results are demonstrations, not real company findings.
+
+## 9. Preview of the output (real rows from the full run)
+**sales_inventory (first 5 rows, main columns; full file: `data/sales_inventory.parquet` or `.csv.gz`, preview: `data/sales_inventory_sample_10k.csv`)**
+
+| date       | sku_id   | location_id   |   units_sold |   closing_stock |   stockout_hours |   stockout_flag |   estimated_demand |   estimated_lost_units |
+|:-----------|:---------|:--------------|-------------:|----------------:|-----------------:|----------------:|-------------------:|-----------------------:|
+| 2024-03-28 | SKU-0004 | STORE-000     |          0.5 |           0     |               18 |               1 |              2     |                  1.5   |
+| 2024-03-29 | SKU-0004 | STORE-000     |          1.3 |           0     |               10 |               1 |              2.229 |                  0.929 |
+| 2024-03-30 | SKU-0004 | STORE-000     |          5.3 |           8.206 |                1 |               1 |              5.53  |                  0.23  |
+| 2024-03-31 | SKU-0004 | STORE-000     |          4.2 |           4.006 |                0 |               0 |              4.2   |                  0     |
+| 2024-04-01 | SKU-0004 | STORE-000     |          0.7 |           3.306 |                0 |               0 |              0.7   |                  0     |
+
+**purchase_orders (first 5 rows, simulated)**
+
+| po_id      | sku_id   | location_id   | supplier_id   | order_date   | receive_date   |   qty_ordered |   qty_received |   lead_time_days |
+|:-----------|:---------|:--------------|:--------------|:-------------|:---------------|--------------:|---------------:|-----------------:|
+| PO-0000001 | SKU-0004 | STORE-000     | SUP-05        | 2024-03-28   | 2024-03-30     |         13.51 |          13.51 |                2 |
+| PO-0000002 | SKU-0004 | STORE-000     | SUP-05        | 2024-03-31   | 2024-04-03     |         13.51 |          13.51 |                3 |
+| PO-0000003 | SKU-0004 | STORE-000     | SUP-05        | 2024-04-03   | 2024-04-04     |         13.51 |          13.51 |                1 |
+| PO-0000004 | SKU-0004 | STORE-000     | SUP-05        | 2024-04-04   | 2024-04-05     |         13.51 |          13.51 |                1 |
+| PO-0000005 | SKU-0004 | STORE-000     | SUP-05        | 2024-04-05   | 2024-04-07     |         13.51 |          13.51 |                2 |
+
+**sku_master (first 5 rows)**
+
+| sku_id   |   product_id |   first_category_id |   second_category_id |   third_category_id | status   |
+|:---------|-------------:|--------------------:|---------------------:|--------------------:|:---------|
+| SKU-0000 |            0 |                  31 |                   79 |                 227 | Active   |
+| SKU-0001 |            1 |                  20 |                   58 |                  74 | Active   |
+| SKU-0002 |            2 |                   5 |                    6 |                  65 | Active   |
+| SKU-0003 |            3 |                  28 |                   72 |                 218 | Active   |
+| SKU-0004 |            4 |                  29 |                   78 |                  82 | Active   |
+
+**location_master (first 5 rows)**
+
+| location_id   |   store_id |   city_id |   management_group_id | type   |
+|:--------------|-----------:|----------:|----------------------:|:-------|
+| STORE-000     |          0 |         0 |                     2 | store  |
+| STORE-001     |          1 |         0 |                     2 | store  |
+| STORE-002     |          2 |         0 |                     2 | store  |
+| STORE-003     |          3 |        10 |                     2 | store  |
+| STORE-004     |          4 |        10 |                     2 | store  |
+
+**supplier_master (first 5 rows)**
+
+| supplier_id   | supplier_name   |   avg_lead_days |
+|:--------------|:----------------|----------------:|
+| SUP-01        | Supplier 1      |               1 |
+| SUP-02        | Supplier 2      |               4 |
+| SUP-03        | Supplier 3      |               3 |
+| SUP-04        | Supplier 4      |               2 |
+| SUP-05        | Supplier 5      |               2 |

@@ -16,4 +16,4 @@ Collect SKU-level sales, stock and supplier lead-time records, define SKU and lo
 
 Full dataset details, sample output and verification: [`week01/DATASET_DETAILS.md`](week01/DATASET_DETAILS.md)
 
-Week 01 output files (full 4.5M-row run) will be added to `week01/`.
+Week 01 output (full 4.5M-row run): `week01/data/`. Report will be added to `week01/`.
