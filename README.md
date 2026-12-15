@@ -12,8 +12,8 @@ Collect SKU-level sales, stock and supplier lead-time records, define SKU and lo
 | `sku_id`, `location_id`, `stockout_flag`, `estimated_demand` | Derived |
 | Stock quantity, suppliers, purchase orders, lead time | Simulated (not available in public data) |
 
-**Run:** `week01/week1_full_pipeline.py` (all 4.5M rows, Google Colab, about 4 min) or `week01/week1_freshretailnet_pipeline.py` (small 5-store subset).
+**Run:** `week01/week1_full_pipeline.py` (all 4.5M rows, Google Colab, about 4 min).
 
 Full dataset details, sample output and verification: [`week01/DATASET_DETAILS.md`](week01/DATASET_DETAILS.md)
 
-Week 01 output: `week01/data/` (CSV files + lost demand note) and `week01/week1_output.zip` (same files, zipped). Report will be added to `week01/`.
+Week 01 output files (full 4.5M-row run) will be added to `week01/`.
