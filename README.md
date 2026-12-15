@@ -14,4 +14,4 @@ Collect SKU-level sales, stock and supplier lead-time records, define SKU and lo
 
 **Run:** `week01/week1_freshretailnet_pipeline.py` (Google Colab or Python 3). It downloads the data and writes `week1_output/` (SKU master, location master, supplier master, sales_inventory, purchase_orders, data dictionary, data quality report, lost demand note).
 
-Week 01 output files and report will be added to `week01/`.
+Week 01 output: `week01/data/` (CSV files + lost demand note) and `week01/week1_output.zip` (same files, zipped). Report will be added to `week01/`.

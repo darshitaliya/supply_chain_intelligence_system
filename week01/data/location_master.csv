@@ -1,0 +1,6 @@
+location_id,store_id,city_id,management_group_id,type
+STORE-018,18,0,2,store
+STORE-182,182,0,2,store
+STORE-235,235,0,2,store
+STORE-263,263,0,2,store
+STORE-343,343,0,2,store
