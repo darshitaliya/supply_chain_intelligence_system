@@ -39,7 +39,7 @@ Script: `week1_full_pipeline.py` (about 4 minutes in Google Colab, 231 s).
 | `supplier_master.csv` | 20 | 3 |
 | `sku_supplier_map.csv` | 865 | 2 |
 | `data_dictionary.csv` | 17 | 4 |
-| `data_quality_report.csv` | 18 | 2 |
+| `data_quality_report.csv` | 19 | 2 |
 | `lost_demand_note.md` | - | - |
 
 `sales_inventory` columns: date, sku_id, location_id, units_sold, closing_stock, stockout_hours, stockout_flag, estimated_demand, estimated_lost_units, discount, activity_flag, holiday_flag, precpt, avg_temperature, avg_humidity, avg_wind_level.
