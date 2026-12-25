@@ -17,3 +17,8 @@ Collect SKU-level sales, stock and supplier lead-time records, define SKU and lo
 Full dataset details, sample output and verification: [`week01/DATASET_DETAILS.md`](week01/DATASET_DETAILS.md)
 
 Week 01 output (full 4.5M-row run): `week01/data/`. Report: [`week01/Week01_Report.pdf`](week01/Week01_Report.pdf).
+
+## Week 02: Data cleaning, stock reconciliation and stockout flags
+Validate dates, returns and stock movements, reconcile stock counts, and flag stockout periods where sales understate demand. 4.5M rows checked, 0 removed; 44.17% of days flagged as demand-censored (6 or more stockout hours); 6,74,168 stockout periods.
+
+**Run:** `week02/week2_clean.py` (about 25 seconds). Details: [`week02/README.md`](week02/README.md). Report: [`week02/Week02_Report.pdf`](week02/Week02_Report.pdf).

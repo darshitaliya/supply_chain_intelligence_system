@@ -1,0 +1,25 @@
+check,result
+rows_before,4500000
+rows_after,4500000
+rows_removed,0
+series,50000
+date_from,2024-03-28
+date_to,2024-06-25
+returns_rows,0
+stock_match_pct_of_comparable_rows,58.75
+zero_stock_no_stockout_rows,117
+stock_unexplained_mismatch_rows,0
+demand_censored_rows,1987436
+demand_censored_pct,44.17
+stockout_periods,674168
+avg_period_length_days,2.95
+longest_period_days,90
+check_flag_matches_stockout_hours,True
+check_period_days_equal_censored_days,True
+selftest: unreadable date detected,True
+selftest: future date detected,True
+selftest: duplicate detected,True
+selftest: missing day detected,True
+selftest: return detected and split,True
+selftest: stock mismatch caught when a delivery is not in closing stock,True
+selftest: 2 stockout periods found (days 2-3 and day 5),True

@@ -1,0 +1,11 @@
+check,rows_affected,action,note
+invalid_date,0,rows dropped,date could not be read
+future_date,0,rows dropped,date after 2026-12-25
+duplicate_sku_store_date,0,"kept first row, dropped the rest","same SKU, store and date more than once"
+missing_days,0,reported only (not filled),"50,000 series x 90 calendar days = 4,500,000 expected rows"
+returns_found,0,moved to `returns` column; forecasting uses units_gross,negative units_sold treated as return (none in this dataset)
+stock_mismatch:explained_real_stockout_forced_zero,1167888,flagged; expected because simulated stock is forced to 0 on real stockout days,|closing - expected| > 0.05 units
+stock_mismatch:explained_small_topup_after_zero,667532,flagged; simulator adds a small stock when the real data says not out of stock at day end,|closing - expected| > 0.05 units
+zero_stock_but_no_stockout_hours,117,"flagged in zero_stock_no_stockout_flag; kept (very rare, cause not yet found)","closing_stock = 0 but stockout_hours = 0 (0.0026% of rows, 103 series)"
+zero_sales_with_stockout,167244,flagged (demand hidden),units_gross = 0 and stockout_hours > 0
+zero_sales_true_zero_demand,33516,kept as real zero demand,units_gross = 0 and no stockout
