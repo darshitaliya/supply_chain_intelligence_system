@@ -1,0 +1,1 @@
+po_id,sku_id,location_id,supplier_id,order_date,receive_date,qty_ordered,qty_received,lead_time_days,reject_reason

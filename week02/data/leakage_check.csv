@@ -1,0 +1,7 @@
+check,result
+6 wrong uses of columns are blocked,True
+every column of the clean table is in the dictionary,True
+changing the future does not change the inputs,True
+the test itself works: later inputs do change,True
+"train is before validation, validation is before test",True
+no row is lost or repeated in the split,True

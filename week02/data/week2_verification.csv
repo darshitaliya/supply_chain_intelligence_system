@@ -6,8 +6,14 @@ series,50000
 date_from,2024-03-28
 date_to,2024-06-25
 returns_rows,0
-stock_match_pct_of_comparable_rows,58.75
+stock_match_pct_of_comparable_rows,45.07
 zero_stock_no_stockout_rows,117
+zero_stock_cause_unknown_rows,0
+negative_expected_closing_rows,1260866
+lowest_expected_closing,-39.6
+purchase_orders_checked,1534626
+purchase_orders_rejected,0
+complete_stockout_rows_without_estimate,170717
 stock_unexplained_mismatch_rows,0
 demand_censored_rows,1987436
 demand_censored_pct,44.17
@@ -23,3 +29,9 @@ selftest: missing day detected,True
 selftest: return detected and split,True
 selftest: stock mismatch caught when a delivery is not in closing stock,True
 selftest: 2 stockout periods found (days 2-3 and day 5),True
+"selftest: missing ID rejected, missing sales flagged",True
+selftest: negative stock flagged and kept,True
+selftest: impossible stockout hours flagged,True
+"selftest: every purchase order fault rejected, good order kept",True
+selftest: negative expected stock kept and flagged (7 - 9 = -2),True
+"selftest: complete stockout has no demand estimate, 22 hours is marked capped",True

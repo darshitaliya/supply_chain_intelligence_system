@@ -1,5 +1,6 @@
 recon_status,rows,mean_abs_diff,max_abs_diff,share_pct
 explained_real_stockout_forced_zero,1167888,4.1654,137.074,25.95
-explained_small_topup_after_zero,667532,0.2334,4.769,14.83
+explained_small_topup_after_zero,15497,0.1664,3.561,0.34
 first_day_no_opening,50000,,,1.11
-match,2614580,0.0008,0.05,58.1
+match,2005749,0.001,0.05,44.57
+negative_expected_closing,1260866,1.0791,43.733,28.02

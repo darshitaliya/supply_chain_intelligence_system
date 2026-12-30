@@ -1,0 +1,49 @@
+table,field,type,meaning,source,model_use,note
+sales_inventory_clean,date,date,Calendar day,REAL,key,
+sales_inventory_clean,sku_id,text (category),"Product ID, format SKU-0000",DERIVED,key,
+sales_inventory_clean,location_id,text (category),"Store ID, format STORE-000",DERIVED,key,
+sales_inventory_clean,units_sold,float,Daily sales as recorded (negative = return),REAL,past_only,Same as target when there are no returns
+sales_inventory_clean,units_gross,float,Sales before returns,DERIVED,target,On stockout days it is below true demand
+sales_inventory_clean,returns,float,Units returned by customers,DERIVED,past_only,0 in this dataset
+sales_inventory_clean,units_net,float,units_gross minus returns,DERIVED,past_only,
+sales_inventory_clean,opening_stock,float,Closing stock of the previous day,SIMULATED,never,"Simulated values use each product's average over all 90 days, so even their past values contain future information"
+sales_inventory_clean,received,float,Units received from purchase orders that day,SIMULATED,never,"Simulated values use each product's average over all 90 days, so even their past values contain future information"
+sales_inventory_clean,expected_closing,float,opening_stock + received - units_gross + returns. Can be negative; not clipped,SIMULATED,never,"Simulated values use each product's average over all 90 days, so even their past values contain future information"
+sales_inventory_clean,negative_expected_flag,int8,1 if expected_closing is below -0.05,SIMULATED,never,"Simulated values use each product's average over all 90 days, so even their past values contain future information"
+sales_inventory_clean,stock_shortfall,float,"Units missing when expected_closing is negative, else 0",SIMULATED,never,"Simulated values use each product's average over all 90 days, so even their past values contain future information"
+sales_inventory_clean,closing_stock,float,Recorded stock at day end,SIMULATED,never,"Simulated values use each product's average over all 90 days, so even their past values contain future information"
+sales_inventory_clean,stock_diff,float,closing_stock minus expected_closing,SIMULATED,never,"Simulated values use each product's average over all 90 days, so even their past values contain future information"
+sales_inventory_clean,stock_adjustment,float,The part of stock_diff with a known reason,SIMULATED,never,"Simulated values use each product's average over all 90 days, so even their past values contain future information"
+sales_inventory_clean,recon_status,text (category),"match, negative_expected_closing, explained (two kinds), first_day_no_opening, cannot_check_missing_value or unexplained_mismatch",SIMULATED,never,"Simulated values use each product's average over all 90 days, so even their past values contain future information"
+sales_inventory_clean,zero_stock_no_stockout_flag,int8,1 if closing_stock is 0 but stockout_hours is 0 (117 rows),SIMULATED,never,"Simulated values use each product's average over all 90 days, so even their past values contain future information"
+sales_inventory_clean,zero_stock_cause,text (category),Cause of the 117 rows: sold_out_exactly_rounding_residue,SIMULATED,never,"Simulated values use each product's average over all 90 days, so even their past values contain future information"
+sales_inventory_clean,missing_value_flag,int8,"1 if sales, stock or stockout hours is missing or impossible",DERIVED,past_only,
+sales_inventory_clean,negative_stock_flag,int8,1 if recorded closing_stock is below 0,SIMULATED,never,"Simulated values use each product's average over all 90 days, so even their past values contain future information"
+sales_inventory_clean,stockout_hours,float,Hours of the day the product was out of stock (0 to 24),REAL,past_only,Known only after the day ends
+sales_inventory_clean,stockout_flag,int8,1 if stockout_hours is above 0,DERIVED,past_only,Known only after the day ends
+sales_inventory_clean,censored_level,text (category),"none (0 h), minor (1-5), moderate (6-11), severe (12-24), unknown",DERIVED,past_only,Known only after the day ends
+sales_inventory_clean,demand_censored,int8,1 if stockout_hours is 6 or more,DERIVED,past_only,"May be used to choose training and scoring rows, not as a same-day input"
+sales_inventory_clean,zero_sales_reason,text (category),Why sales are 0: stockout_sales_hidden or true_zero_demand,DERIVED,past_only,Contains the answer (sales = 0) of the same day
+sales_inventory_clean,period_no,int64,"Number of the stockout period in the series, 0 if none",DERIVED,past_only,Known only after the day ends
+sales_inventory_clean,estimated_demand,float,units_sold divided by in-stock share of the day. Empty for a complete (24 h) stockout,DERIVED,past_only,Calculated from the same day's sales
+sales_inventory_clean,estimated_lost_units,float,estimated_demand minus units_sold. Empty for a complete (24 h) stockout,DERIVED,past_only,Calculated from the same day's sales
+sales_inventory_clean,demand_estimate_quality,text (category),"observed (0 h), estimated (1-20 h), capped (21-23 h), not_estimable (24 h), unknown",DERIVED,past_only,Known only after the day ends
+sales_inventory_clean,discount,float,Discount of the day (1.0 = no discount),REAL,known_in_advance,Only if the promotion was planned before the forecast is made
+sales_inventory_clean,activity_flag,int32,1 if a promotion was running,REAL,known_in_advance,Only if the promotion was planned before the forecast is made
+sales_inventory_clean,holiday_flag,int32,1 on public holidays and normal weekends,REAL,known_in_advance,
+sales_inventory_clean,precpt,float,Rain,REAL,past_only,The actual weather is not known in advance; use a weather forecast for the forecast day
+sales_inventory_clean,avg_temperature,float,Average temperature,REAL,past_only,Same as precpt
+sales_inventory_clean,avg_humidity,float,Average humidity,REAL,past_only,Same as precpt
+sales_inventory_clean,avg_wind_level,float,Average wind level,REAL,past_only,Same as precpt
+stockout_periods,sku_id,text,Product ID,DERIVED,key,
+stockout_periods,location_id,text,Store ID,DERIVED,key,
+stockout_periods,period_no,int64,Number of the period in the series,DERIVED,past_only,Known only after the period has ended
+stockout_periods,start_date,date,First day with 6 or more stockout hours,DERIVED,past_only,
+stockout_periods,end_date,date,Last day of the period,DERIVED,past_only,Known only after the period has ended
+stockout_periods,n_days,int64,Number of days in the period,DERIVED,past_only,Known only after the period has ended
+stockout_periods,stockout_hours,float,Total stockout hours,REAL,past_only,Known only after the period has ended
+stockout_periods,units_sold,float,Units sold in the period,REAL,past_only,Known only after the period has ended
+stockout_periods,complete_stockout_days,int32,Days in the period with 24 stockout hours,DERIVED,past_only,Known only after the period has ended
+stockout_periods,estimated_lost_units,float,Sum of daily estimates. Lower limit if complete_stockout_days is above 0; empty if all days are complete,DERIVED,past_only,Known only after the period has ended
+purchase_orders (week01),all columns,,Purchase orders and lead times,SIMULATED,never,"Simulated values use each product's average over all 90 days, so even their past values contain future information"
+"sku_profile, series_profile (week03)",all statistics,,"ABC class, CV, ADI, demand type and other results",DERIVED,never,Calculated on all 90 days. Recalculate on the training period before using them in a model
