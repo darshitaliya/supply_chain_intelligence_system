@@ -22,3 +22,8 @@ Week 01 output (full 4.5M-row run): `week01/data/`. Report: [`week01/Week01_Repo
 Validate dates, returns and stock movements, reconcile stock counts, and flag stockout periods where sales understate demand. 4.5M rows checked, 0 removed; 44.17% of days flagged as demand-censored (6 or more stockout hours); 6,74,168 stockout periods.
 
 **Run:** `week02/week2_clean.py` (about 25 seconds). Details: [`week02/README.md`](week02/README.md). Report: [`week02/Week02_Report.pdf`](week02/Week02_Report.pdf).
+
+## Week 03: Seasonality, stockouts and demand variability
+Weekday pattern, stockout frequency, demand types (smooth, erratic, intermittent, lumpy) and high-volume versus sparse SKUs. Weekend sales are 28.1% higher; 122 SKUs (14%) make 80% of sales.
+
+**Notebook:** [`week03/week3_eda.ipynb`](week03/week3_eda.ipynb). Details: [`week03/README.md`](week03/README.md). Report: [`week03/Week03_Report.pdf`](week03/Week03_Report.pdf).
