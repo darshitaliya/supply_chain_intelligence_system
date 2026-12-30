@@ -445,7 +445,7 @@ def run(in_dir, out_dir="week2_output"):
 
 
 if __name__ == "__main__":
-    in_dir = sys.argv[1] if len(sys.argv) > 1 else "supply_chai_intelligence_system/week01/data"
+    in_dir = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "week01", "data")
     out_dir = sys.argv[2] if len(sys.argv) > 2 else "week2_output"
     log_df, rep, ver = run(in_dir, out_dir)
     pd.set_option("display.width", 200, "display.max_colwidth", 80)

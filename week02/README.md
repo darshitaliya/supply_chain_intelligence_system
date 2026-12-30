@@ -20,7 +20,7 @@ Stock quantity, orders and lead times are simulated (Week 01), so stock differen
 ## Changes after review
 | Review comment | Change |
 |---|---|
-| 117 inconsistent records | Cause found by replaying the Week 01 simulation (all 4,500,000 stock values reproduced). The product sold out exactly, a tiny decimal remainder (below 0.0005) was left, so the top-up was skipped and the value was rounded to 0. Listed in `data/inconsistent_records_117.csv` |
+| 117 inconsistent records | Cause found by replaying the Week 01 simulation (all 4,500,000 stock values reproduced). The product sold out exactly (in 5 rows, on the day before), a tiny decimal remainder (below 0.0005) was left, so the top-up was skipped and the value was rounded to 0. Listed in `data/inconsistent_records_117.csv` |
 | Validation of missing values, negative values and purchase orders | `validate_sales()` and `validate_po()`; results in `data/validation_report.csv` |
 | Negative expected closing stock | No longer clipped to 0. 1,260,866 rows are flagged in `negative_expected_flag`, shortage in `stock_shortfall` |
 | Six-hour limit | Compared with other limits in `data/threshold_sensitivity.csv`. It covers 93.3% of estimated lost units and keeps 55.8% of rows. It is a careful choice, not a natural limit in the data |
