@@ -1,0 +1,32 @@
+table,check,rows_found,action
+sales,missing values in date,0,row rejected
+sales,missing values in sku_id,0,row rejected
+sales,missing values in location_id,0,row rejected
+sales,missing values in units_sold,0,"flagged, not filled"
+sales,missing values in closing_stock,0,"flagged, not filled"
+sales,missing values in stockout_hours,0,"flagged, not filled"
+sales,missing values in stockout_flag,0,reported only
+sales,missing values in estimated_demand,0,reported only
+sales,missing values in estimated_lost_units,0,reported only
+sales,missing values in discount,0,reported only
+sales,missing values in activity_flag,0,reported only
+sales,missing values in holiday_flag,0,reported only
+sales,missing values in precpt,0,reported only
+sales,missing values in avg_temperature,0,reported only
+sales,missing values in avg_humidity,0,reported only
+sales,missing values in avg_wind_level,0,reported only
+sales,negative units_sold,0,treated as a return
+sales,negative closing_stock,0,"flagged, value kept"
+sales,stockout_hours outside 0 to 24,0,set to missing and flagged
+sales,negative estimated_demand,0,reported only
+sales,negative estimated_lost_units,0,reported only
+purchase_orders,missing value in a required field,0,order rejected
+purchase_orders,duplicate po_id,0,order rejected
+purchase_orders,quantity ordered or received is zero or negative,0,order rejected
+purchase_orders,received more than ordered,0,order rejected
+purchase_orders,received before ordered,0,order rejected
+purchase_orders,lead_time_days does not match the dates,0,order rejected
+purchase_orders,order or receive date outside the sales period,0,order rejected
+purchase_orders,unknown SKU,0,order rejected
+purchase_orders,unknown location,0,order rejected
+purchase_orders,unknown supplier,0,order rejected

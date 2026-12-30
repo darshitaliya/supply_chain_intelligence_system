@@ -1,0 +1,1 @@
+date,sku_id,location_id,units_sold,closing_stock,stockout_hours,stockout_flag,estimated_demand,estimated_lost_units,discount,activity_flag,holiday_flag,precpt,avg_temperature,avg_humidity,avg_wind_level,reject_reason
